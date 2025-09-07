@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda de Comercio Electrónico</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .search-container {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        #product-search {
+            padding: 10px;
+            width: 300px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .filter-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        select {
+            padding: 8px;
+            margin: 0 10px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+
+        #results-container {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .product-name {
+            font-weight: bold;
+            margin: 10px 0;
+            color: #333;
+        }
+
+        .product-price {
+            color: #e74c3c;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .product-category {
+            color: #666;
+            font-size: 12px;
+            margin: 5px 0;
+        }
+
+        .add-to-cart {
+            background-color: #28a745;
+            margin-top: 10px;
+        }
+
+        .add-to-cart:hover {
+            background-color: #218838;
+        }
+
+        .cart-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #fff;
+            border: 2px solid #007bff;
+            border-radius: 5px;
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            width: 250px;
+        }
+
+        .cart-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #007bff;
+        }
+
+        .cart-item {
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .checkout-btn {
+            background-color: #ffc107;
+            color: #000;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .checkout-btn:hover {
+            background-color: #e0a800;
+        }
+
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background-color: #28a745;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+            z-index: 1000;
+        }
+
+        .promotion-banner {
+            background-color: #ff6b35;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        /* Estilos para gestión de pedidos */
+        .orders-section {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        .orders-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .order-card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .order-id {
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .order-status {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-pendiente {
+            background-color: #ffc107;
+            color: #000;
+        }
+
+        .status-procesando {
+            background-color: #17a2b8;
+            color: white;
+        }
+
+        .status-enviado {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .status-entregado {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .order-items {
+            margin: 10px 0;
+        }
+
+        .order-total {
+            font-weight: bold;
+            color: #e74c3c;
+            text-align: right;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border: none;
+            border-radius: 10px;
+            width: 400px;
+            max-width: 90%;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: black;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            box-sizing: border-box;
+        }
+
+        /* Estilos para simulación de pagos */
+        .payment-section {
+            margin-top: 20px;
+            padding: 15px;
+            border-top: 2px solid #eee;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .payment-method {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-method.selected {
+            border-color: #007bff;
+            background-color: #f0f8ff;
+        }
+
+        .card-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .card-input-group input {
+            flex: 1;
+        }
+
+        .processing {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #007bff;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .payment-result {
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .payment-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .payment-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tienda de Comercio Electrónico</h1>
+        
+        <!-- banner de promociones -->
+        <div class="promotion-banner" id="promotion-banner">
+            ¡Oferta especial! 20% de descuento en todos los productos
+        </div>
+
+        <!-- contenedor de búsqueda -->
+        <div class="search-container">
+            <input type="text" id="product-search" placeholder="Buscar producto">
+            <button onclick="searchProducts()">Buscar</button>
+        </div>
+
+        <!-- filtros -->
+        <div class="filter-container">
+            <label>Filtrar por categoría:</label>
+            <select id="category-filter" onchange="filterByCategory()">
+                <option value="all">Todas las categorías</option>
+                <option value="electronica">Electrónica</option>
+                <option value="ropa">Ropa</option>
+                <option value="hogar">Hogar</option>
+                <option value="deportes">Deportes</option>
+            </select>
+
+            <label>Ordenar por precio:</label>
+            <select id="price-sort" onchange="sortByPrice()">
+                <option value="none">Sin ordenar</option>
+                <option value="asc">Menor a mayor</option>
+                <option value="desc">Mayor a menor</option>
+            </select>
+        </div>
+
+        <!-- contenedor de resultados -->
+        <div id="results-container">
+            <!-- los resultados se mostrarán aquí -->
+        </div>
+
+        <!-- Sección de pedidos -->
+        <div class="orders-section">
+            <div class="orders-title">Mis Pedidos</div>
+            <div id="orders-container">
+                <p>No hay pedidos realizados</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- carrito de compras -->
+    <div class="cart-container">
+        <div class="cart-title">Carrito de Compras</div>
+        <div id="cart-items">
+            <p>El carrito está vacío</p>
+        </div>
+        <div id="cart-total">Total: $0</div>
+        <button class="checkout-btn" onclick="showCheckoutModal()" id="checkout-button" style="display: none;">
+            Finalizar Compra
+        </button>
+    </div>
+
+    <!-- Modal de checkout -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCheckoutModal()">&times;</span>
+            <h2>Finalizar Pedido</h2>
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label for="customer-name">Nombre:</label>
+                    <input type="text" id="customer-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="customer-email">Email:</label>
+                    <input type="email" id="customer-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="customer-address">Dirección:</label>
+                    <input type="text" id="customer-address" required>
+                </div>
+                <div class="form-group">
+                    <label for="customer-phone">Teléfono:</label>
+                    <input type="tel" id="customer-phone" required>
+                </div>
+
+                <!-- Sección de pago -->
+                <div class="payment-section">
+                    <h3>Método de Pago</h3>
+                    <div class="payment-methods">
+                        <div class="payment-method selected" data-method="card">
+                            💳 Tarjeta
+                        </div>
+                        <div class="payment-method" data-method="transfer">
+                            🏦 Transferencia
+                        </div>
+                    </div>
+
+                    <div id="card-payment" class="payment-form">
+                        <div class="form-group">
+                            <label for="card-number">Número de Tarjeta:</label>
+                            <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                        </div>
+                        <div class="card-input-group">
+                            <div class="form-group">
+                                <label for="card-expiry">Vencimiento:</label>
+                                <input type="text" id="card-expiry" placeholder="MM/AA" maxlength="5" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="card-cvv">CVV:</label>
+                                <input type="text" id="card-cvv" placeholder="123" maxlength="4" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="card-name">Nombre en la Tarjeta:</label>
+                            <input type="text" id="card-name" placeholder="Juan Pérez" required>
+                        </div>
+                    </div>
+
+                    <div id="transfer-payment" class="payment-form" style="display: none;">
+                        <p>Se generarán los datos para transferencia bancaria tras confirmar el pedido.</p>
+                    </div>
+                </div>
+
+                <div id="payment-processing" style="display: none;">
+                    <div class="processing">
+                        <div class="spinner"></div>
+                        <p>Procesando pago...</p>
+                    </div>
+                </div>
+
+                <div id="payment-result"></div>
+
+                <button type="submit" style="width: 100%; background-color: #28a745;" id="confirm-order-btn">
+                    Confirmar Pedido y Pagar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- notificaciones -->
+    <div class="notification" id="notification">
+        Producto agregado al carrito
+    </div>
+
+    <script>
+        // sistema de objetos para productos
+        class Product {
+            constructor(id, name, price, category, image, description) {
+                this.id = id;
+                this.name = name;
+                this.price = price;
+                this.category = category;
+                this.image = image;
+                this.description = description;
+            }
+
+            // método para crear el html del producto
+            createHTML() {
+                return `
+                    <div class="product-card" data-category="${this.category}">
+                        <img src="${this.image}" alt="${this.name}">
+                        <div class="product-name">${this.name}</div>
+                        <div class="product-category">${this.category}</div>
+                        <div class="product-price">$${this.price.toLocaleString('es-CL')}</div>
+                        <button class="add-to-cart" onclick="addToCart(${this.id})">
+                            Agregar al Carrito
+                        </button>
+                    </div>
+                `;
+            }
+
+            // método para verificar si coincide con la búsqueda
+            matchesSearch(searchTerm) {
+                return this.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                       this.category.toLowerCase().includes(searchTerm.toLowerCase());
+            }
+        }
+
+        // Clase para gestionar pedidos
+        class Order {
+            constructor(id, items, customerInfo, total) {
+                this.id = id;
+                this.items = items;
+                this.customerInfo = customerInfo;
+                this.total = total;
+                this.date = new Date();
+                this.status = 'pendiente';
+            }
+
+            // Método para crear HTML del pedido
+            createHTML() {
+                const statusClass = `status-${this.status}`;
+                const statusText = this.getStatusText();
+                
+                return `
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div class="order-id">Pedido #${this.id}</div>
+                            <div class="order-status ${statusClass}">${statusText}</div>
+                        </div>
+                        <div><strong>Cliente:</strong> ${this.customerInfo.name}</div>
+                        <div><strong>Email:</strong> ${this.customerInfo.email}</div>
+                        <div><strong>Fecha:</strong> ${this.date.toLocaleDateString()}</div>
+                        <div class="order-items">
+                            <strong>Productos:</strong>
+                            ${this.items.map(item => `<div>• ${item.name} x${item.quantity}</div>`).join('')}
+                        </div>
+                        <div class="order-total">Total: $${this.total.toLocaleString('es-CL')}</div>
+                    </div>
+                `;
+            }
+
+            getStatusText() {
+                const statusMap = {
+                    'pendiente': 'Pendiente',
+                    'procesando': 'Procesando',
+                    'enviado': 'Enviado',
+                    'entregado': 'Entregado'
+                };
+                return statusMap[this.status] || 'Desconocido';
+            }
+
+            // Simular cambio de estado del pedido
+            updateStatus() {
+                const statuses = ['pendiente', 'procesando', 'enviado', 'entregado'];
+                const currentIndex = statuses.indexOf(this.status);
+                if (currentIndex < statuses.length - 1) {
+                    this.status = statuses[currentIndex + 1];
+                    return true;
+                }
+                return false;
+            }
+        }
+
+        // Clase para gestionar todos los pedidos
+        class OrderManager {
+            constructor() {
+                this.orders = [];
+                this.nextOrderId = 1;
+            }
+
+            createOrder(cartItems, customerInfo, total) {
+                const order = new Order(this.nextOrderId++, [...cartItems], customerInfo, total);
+                this.orders.push(order);
+                this.updateDisplay();
+                
+                // Simular progreso del pedido
+                this.simulateOrderProgress(order);
+                
+                return order;
+            }
+
+            simulateOrderProgress(order) {
+                // Cambiar estado cada 10 segundos para demostración
+                const updateInterval = setInterval(() => {
+                    if (order.updateStatus()) {
+                        this.updateDisplay();
+                        console.log('Pedido #' + order.id + ' actualizado a: ' + order.getStatusText());
+                    } else {
+                        clearInterval(updateInterval);
+                    }
+                }, 10000);
+            }
+
+            updateDisplay() {
+                const ordersContainer = document.getElementById('orders-container');
+                
+                if (this.orders.length === 0) {
+                    ordersContainer.innerHTML = '<p>No hay pedidos realizados</p>';
+                } else {
+                    ordersContainer.innerHTML = this.orders
+                        .sort((a, b) => b.date - a.date)
+                        .map(order => order.createHTML())
+                        .join('');
+                }
+            }
+        }
+
+        // clase para manejar el carrito
+        class ShoppingCart {
+            constructor() {
+                this.items = [];
+                this.total = 0;
+            }
+
+            // método para agregar producto
+            addItem(product) {
+                const existingItem = this.items.find(item => item.id === product.id);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    this.items.push({
+                        id: product.id,
+                        name: product.name,
+                        price: product.price,
+                        quantity: 1
+                    });
+                }
+                
+                this.updateTotal();
+                this.updateDisplay();
+                this.showNotification(`${product.name} agregado al carrito`);
+            }
+
+            // método para calcular total
+            updateTotal() {
+                this.total = this.items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            }
+
+            // método para actualizar la visualización del carrito
+            updateDisplay() {
+                const cartItemsDiv = document.getElementById('cart-items');
+                const cartTotalDiv = document.getElementById('cart-total');
+                const checkoutButton = document.getElementById('checkout-button');
+
+                if (this.items.length === 0) {
+                    cartItemsDiv.innerHTML = '<p>El carrito está vacío</p>';
+                    checkoutButton.style.display = 'none';
+                } else {
+                    cartItemsDiv.innerHTML = this.items.map(item => 
+                        `<div class="cart-item">
+                            ${item.name} x${item.quantity} - $${(item.price * item.quantity).toLocaleString('es-CL')}
+                        </div>`
+                    ).join('');
+                    checkoutButton.style.display = 'block';
+                }
+
+                cartTotalDiv.innerHTML = `Total: $${this.total.toLocaleString('es-CL')}`;
+            }
+
+            // método para vaciar el carrito
+            clear() {
+                this.items = [];
+                this.total = 0;
+                this.updateDisplay();
+            }
+
+            // método para mostrar notificaciones
+            showNotification(message) {
+                const notification = document.getElementById('notification');
+                notification.textContent = message;
+                notification.style.display = 'block';
+                
+                setTimeout(() => {
+                    notification.style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        // array de productos usando el sistema de objetos
+        const products = [
+            new Product(1, "Smartphone Galaxy", 299000, "electronica", "https://media.falabella.com/falabellaCL/80057252_1/w=800,h=800,fit=pad", "Teléfono inteligente"),
+            new Product(2, "Laptop Dell", 899000, "electronica", "https://m.media-amazon.com/images/I/61zRDADh+YS._AC_SL1500_.jpg", "Computadora portátil"),
+            new Product(3, "Camiseta Nike", 45000, "ropa", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQMXMtrWtHWlCMMp9mOz9zuMpsoiQGgybGww&s", "Camiseta deportiva"),
+            new Product(4, "Sofá Moderno", 599000, "hogar", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5gTzcnNFia7bWcd-gr8m1R3jLRJJbLxtTZA&s", "Sofá de sala"),
+            new Product(5, "Zapatillas Running", 120000, "deportes", "https://sparta.cl/media/catalog/product/z/a/zapatillas-running-hombre-361-kairos-2-gris-lateral.png?optimize=high&bg-color=255,255,255&fit=bounds&height=550&width=600&canvas=600:550", "Zapatillas para correr"),
+            new Product(6, "Tablet iPad", 449000, "electronica", "https://media.falabella.com/falabellaCL/136561037_01/w=800,h=800,fit=pad", "Tablet Apple"),
+            new Product(7, "Jeans Levis", 50000, "ropa", "https://leviscl.vtexassets.com/arquivos/ids/1298163-800-auto?v=638785988340300000&width=800&height=auto&aspect=true", "Pantalón jeans"),
+            new Product(8, "Mesa de Comedor", 299000, "hogar", "https://media.falabella.com/falabellaCL/124127725_01/w=800,h=800,fit=pad", "Mesa de madera"),
+        ];
+
+        // variable global para almacenar productos filtrados
+        let filteredProducts = [...products];
+
+        // instancias globales
+        const cart = new ShoppingCart();
+        const orderManager = new OrderManager();
+
+        // Funciones para el modal de checkout
+        function showCheckoutModal() {
+            document.getElementById('checkout-modal').style.display = 'block';
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').style.display = 'none';
+        }
+
+        // función para buscar productos (DOM)
+        function searchProducts() {
+            const searchTerm = document.getElementById('product-search').value;
+            
+            if (searchTerm.trim() === '') {
+                filteredProducts = [...products];
+            } else {
+                filteredProducts = products.filter(product => product.matchesSearch(searchTerm));
+            }
+            
+            displayProducts();
+        }
+
+        // función para filtrar por categoría (DOM)
+        function filterByCategory() {
+            const selectedCategory = document.getElementById('category-filter').value;
+            
+            if (selectedCategory === 'all') {
+                filteredProducts = [...products];
+            } else {
+                filteredProducts = products.filter(product => product.category === selectedCategory);
+            }
+            
+            displayProducts();
+        }
+
+        // función para ordenar por precio (DOM)
+        function sortByPrice() {
+            const sortOrder = document.getElementById('price-sort').value;
+            
+            if (sortOrder === 'asc') {
+                filteredProducts.sort((a, b) => a.price - b.price);
+            } else if (sortOrder === 'desc') {
+                filteredProducts.sort((a, b) => b.price - a.price);
+            }
+            
+            displayProducts();
+        }
+
+        // función para mostrar productos (manipulación del DOM)
+        function displayProducts() {
+            const resultsContainer = document.getElementById('results-container');
+            
+            if (filteredProducts.length === 0) {
+                resultsContainer.innerHTML = '<p>No se encontraron productos</p>';
+                return;
+            }
+            
+            resultsContainer.innerHTML = filteredProducts.map(product => product.createHTML()).join('');
+        }
+
+        // función para agregar al carrito
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                cart.addItem(product);
+            }
+        }
+
+        // eventos para promociones y notificaciones
+        function showPromotionBanner() {
+            const banner = document.getElementById('promotion-banner');
+            banner.style.display = 'block';
+            
+            setTimeout(() => {
+                banner.style.display = 'none';
+            }, 5000);
+        }
+
+        // evento que se ejecuta cuando la página carga
+        document.addEventListener('DOMContentLoaded', function() {
+            // mostrar todos los productos al cargar
+            displayProducts();
+            
+            // mostrar banner promocional después de 2 segundos
+            setTimeout(showPromotionBanner, 2000);
+            
+            // agregar evento de búsqueda en tiempo real
+            document.getElementById('product-search').addEventListener('input', function() {
+                if (this.value.trim() === '') {
+                    filteredProducts = [...products];
+                    displayProducts();
+                }
+            });
+            
+            // evento para búsqueda con enter
+            document.getElementById('product-search').addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    searchProducts();
+                }
+            });
+
+            // Evento para el formulario de checkout
+            document.getElementById('checkout-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const customerInfo = {
+                    name: document.getElementById('customer-name').value,
+                    email: document.getElementById('customer-email').value,
+                    address: document.getElementById('customer-address').value,
+                    phone: document.getElementById('customer-phone').value
+                };
+
+                // Crear el pedido
+                const order = orderManager.createOrder(cart.items, customerInfo, cart.total);
+                
+                // Limpiar carrito
+                cart.clear();
+                
+                // Cerrar modal y limpiar formulario
+                closeCheckoutModal();
+                this.reset();
+                
+                // Mostrar notificación
+                cart.showNotification(`Pedido #${order.id} creado exitosamente`);
+                
+                console.log('Nuevo pedido creado:', order);
+            });
+
+            // Cerrar modal al hacer clic fuera de él
+            window.addEventListener('click', function(event) {
+                const modal = document.getElementById('checkout-modal');
+                if (event.target === modal) {
+                    closeCheckoutModal();
+                }
+            });
+        });
+
+        // promociones automáticas cada 10 segundos
+        setInterval(() => {
+            const promotions = [
+                "¡Nueva oferta! 15% de descuento en electrónicos",
+                "¡Envío gratis en compras mayores a $100!",
+                "¡2x1 en toda la sección de ropa!",
+                "¡Descuento especial del 25% por tiempo limitado!"
+            ];
+            
+            const randomPromotion = promotions[Math.floor(Math.random() * promotions.length)];
+            const banner = document.getElementById('promotion-banner');
+            banner.textContent = randomPromotion;
+            showPromotionBanner();
+        }, 10000);
+    </script>
+</body>
+</html>
